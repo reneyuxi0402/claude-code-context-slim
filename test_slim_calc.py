@@ -326,6 +326,25 @@ class CommandLine(Case):
         self.assertNotIn("每个请求涨", out)
         self.assertIn("算不出最省的 slim 点", out)
 
+    def test_manual_growth_is_not_labelled_as_measured(self):
+        # 会话里量得出涨速（而且忽快忽慢），但这次涨速是手填的：
+        # 头一行不能把它说成「最近 N 个正增量的均值」，最省点也不能拿会话的分位去撑一个区间。
+        size, rows = 200_000, []
+        for i in range(30):
+            size += 1_000 if i % 2 else 6_000
+            rows.append(reply(f"m{i}", read=size, minute=i * 3))
+        path = self.write(rows)
+        _, measured, _ = self.run_main([path, "--boot", "100000"])
+        self.assertIn("个正增量的均值", measured)
+        self.assertIn("最省的 slim 点在", measured)        # 实测涨速有快有慢，报的是区间
+        code, out, _ = self.run_main([path, "--boot", "100000", "--growth", "2500"])
+        self.assertEqual(code, 0)
+        self.assertIn("每个请求涨 2,500", out)
+        self.assertNotIn("正增量的均值", out)
+        self.assertNotIn("全程平均", out)
+        self.assertIn("最省的 slim 点是", out)
+        self.assertNotIn("最省的 slim 点在", out)
+
     def test_manual_context_overrides_the_measured_value(self):
         _, out, _ = self.run_main([self.session(), "--boot", "100000", "--context", "300000"])
         self.assertIn("上下文 30.0 万", out)

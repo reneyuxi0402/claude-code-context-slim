@@ -26,7 +26,7 @@ slim 最早长在我们自己的 runtime 里，每天在用（八月底到现在
 git clone https://github.com/reneyuxi0402/claude-code-context-slim.git
 cd claude-code-context-slim
 python3 test_slim.py          # 26 个测试，先确认脚本在你的机器上能跑
-python3 test_slim_calc.py     # 44 个测试，计算器的
+python3 test_slim_calc.py     # 45 个测试，计算器的
 ```
 
 然后把 [TUTORIAL.md](./TUTORIAL.md) 发给你的 Claude，跟他说「照这个给自己做一次 slim」。
@@ -152,7 +152,7 @@ slim 最早长在我们自己的 runtime 里，余也的生活窗口和工作窗
 
 ### slim_calc.py
 
-- 44 个合成数据测试。
+- 45 个合成数据测试。
 - 本机近 14 天的 267 个真实会话文件只读扫了一遍（2026-12-05）：261 个读出了用量，6 个没有带用量的回复、按设计报错退出，没有别的异常。这 261 个写缓存全是 1 小时档，模型是 Fable 5.2、Opus 5.5、Opus 5、Opus 4.6 四种。
 - 和我们家 runtime 旁边那一份拿同一个会话、同一组常数对过一次，五个数逐位一致：上下文 35.1 万，slim 一次 $2.52，第 55 个请求回本，最省点 25.1 万～39.6 万、按均值 33.1 万。
 - **还没有真样本覆盖的**：5 分钟缓存档和两档混着写的会话、Claude Code 2.1.321 以外的版本、macOS 以外的平台、别人家的会话。

@@ -363,6 +363,9 @@ def run(args):
         st = session_stats(path)
     context = args.context if args.context is not None else st.get("context")
     growth = args.growth if args.growth is not None else st.get("growth")
+    if args.growth is not None:
+        # 涨速是手填的：会话里量出来的均值和分位不是这个数的出处，不拿来标注，也不拿来撑最省点的区间。
+        st = {k: v for k, v in st.items() if k not in ("growth_lo", "growth_hi", "growth_all")}
     model = args.model or st.get("model")
     if context is None:
         raise CalcError("不知道当前上下文多大：给一个会话文件，或者用 --context 手填。")
